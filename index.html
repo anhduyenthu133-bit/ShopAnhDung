@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10090c">
+<title>ROBLOX VIP STORE</title>
+<style>
+:root{--bg:#10090c;--panel:#1b1116;--panel2:#24151c;--red:#f32b48;--red2:#a91631;--text:#fff;--muted:#b9aab0;--line:#48232e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at top,#291019 0,#10090c 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:#120b0eeF;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:950;letter-spacing:.5px;font-size:19px}.brand span{color:var(--red)}
+.nav-actions{display:flex;gap:8px;align-items:center}.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:800;background:var(--red);color:white}.btn.secondary{background:#352029;border:1px solid #65303e}.btn.ghost{background:transparent;border:1px solid var(--line);color:#fff}.btn.danger{background:#681c2b}.btn:active{transform:scale(.98)}
+.hero{margin:26px 0 22px;padding:34px 22px;border:1px solid #6a2638;border-radius:20px;background:linear-gradient(120deg,#451321,#1c0e15 62%,#75162d);overflow:hidden;position:relative}
+.hero:after{content:"R";position:absolute;right:5%;top:-60px;font-size:260px;font-weight:1000;color:#ffffff0b;pointer-events:none}
+.kicker{display:inline-block;padding:6px 11px;border:1px solid #b53b54;border-radius:30px;color:#ff9aaa;font-size:12px;font-weight:800;letter-spacing:1px}
+.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.05;margin:15px 0 10px;font-weight:1000}.hero h1 span{color:#ff405d}.hero p{color:#f0dce2;max-width:550px;line-height:1.6}.hero .btn{margin-top:8px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 13px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}
+.search{width:100%;padding:14px 15px;background:#1b1116;border:1px solid var(--line);border-radius:12px;color:white;outline:none}.search:focus,.field:focus{border-color:#fa526b}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0 16px}.chip{white-space:nowrap;border:1px solid var(--line);background:#21151b;color:#f4e9ed;padding:9px 14px;border-radius:30px}.chip.active{background:var(--red);border-color:var(--red);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,#24151c,#170f13);border:1px solid #45232d;border-radius:15px;overflow:hidden;min-width:0}.thumb{height:155px;background:linear-gradient(135deg,#501b2b,#21131a);display:grid;place-items:center;color:#ff8b9d;font-size:40px;font-weight:900;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.card-body{padding:13px}.category{font-size:11px;color:#ff8da0;text-transform:uppercase;font-weight:800;letter-spacing:.5px}.card h3{font-size:16px;margin:6px 0}.desc{font-size:13px;color:var(--muted);line-height:1.45;min-height:38px}.price{font-weight:900;color:#ff526b;font-size:17px;margin:10px 0}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:10px 6px;font-size:12px}
+.empty{padding:35px 12px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px;grid-column:1/-1}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.info-box{background:#1c1217;border:1px solid var(--line);border-radius:13px;padding:15px}.info-box b{display:block;margin-bottom:5px}.info-box p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+footer{border-top:1px solid var(--line);margin-top:38px;padding:25px 0 35px;color:var(--muted);font-size:12px;text-align:center}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:14px}.modal{max-width:650px;margin:25px auto;background:#1b1116;border:1px solid #703044;border-radius:16px;padding:18px;box-shadow:0 20px 70px #0009}.modal-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.modal h2{margin:0 0 14px;font-size:21px}.close{background:#39232b;border:1px solid #63303e;color:white;border-radius:8px;padding:8px 11px}
+.field{display:block;width:100%;margin:6px 0 13px;padding:12px;background:#10090c;color:white;border:1px solid #59303b;border-radius:9px;outline:none}.field-label{font-size:13px;color:#eadde1}.cart-line,.admin-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-line small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:6px}.qty button{border:1px solid var(--line);background:#33202a;color:white;border-radius:7px;padding:5px 9px}.notice{font-size:12px;color:#c9b9bf;line-height:1.55;background:#25171e;padding:11px;border-radius:9px;margin:12px 0}.hidden{display:none!important}.admin-line{align-items:flex-start}.admin-line button{margin:5px 4px 0 0}.wide{width:100%}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:125px}.hero{padding:27px 18px}.info-grid{grid-template-columns:1fr}.nav{min-height:60px}.brand{font-size:16px}.nav-actions .btn{padding:9px 10px;font-size:12px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.nav-actions{gap:5px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand">ROBLOX <span>VIP STORE</span></div>
+  <div class="nav-actions">
+    <button class="btn secondary" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+    <button class="btn" onclick="openAdmin()">QUẢN TRỊ</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="kicker">CREATIVE ROBLOX STORE</span>
+    <h1>BUILD YOUR <span>WORLD.</span></h1>
+    <p>Khám phá các sản phẩm sáng tạo Roblox: ý tưởng avatar, thiết kế bản đồ, giao diện game và mô hình 3D.</p>
+    <button class="btn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">KHÁM PHÁ SẢN PHẨM ↓</button>
+  </section>
+  <section id="shop">
+    <div class="section-head"><h2>🔥 SẢN PHẨM NỔI BẬT</h2><span class="muted" id="productCount"></span></div>
+    <input id="search" class="search" placeholder="🔎 Tìm sản phẩm..." oninput="renderProducts()">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="products"></div>
+  </section>
+  <section>
+    <div class="section-head"><h2>⚡ VÌ SAO CHỌN SHOP?</h2></div>
+    <div class="info-grid">
+      <div class="info-box"><b>🎨 Sáng tạo</b><p>Sản phẩm thiết kế và nội dung sáng tạo do shop tự thực hiện.</p></div>
+      <div class="info-box"><b>📱 Hỗ trợ mobile</b><p>Website được bố trí để xem thuận tiện trên điện thoại.</p></div>
+      <div class="info-box"><b>🤝 Rõ ràng</b><p>Trao đổi yêu cầu và xác nhận nội dung trước khi đặt dịch vụ.</p></div>
+    </div>
+    <p class="notice">Lưu ý: Đây là cửa hàng giới thiệu sản phẩm sáng tạo độc lập. Không mua bán tài khoản, mật khẩu, mã xác minh hoặc vật phẩm không được phép chuyển nhượng. Website không thuộc Roblox Corporation.</p>
+  </section>
+</main>
+<footer><div class="wrap"><div class="brand">ROBLOX <span>VIP STORE</span></div><p>© 2026 ROBLOX VIP STORE · Independent fan-made store</p></div></footer>
+
+<div class="overlay" id="cartModal"><div class="modal">
+  <div class="modal-top"><h2>🛒 GIỎ HÀNG</h2><button class="close" onclick="closeModal('cartModal')">Đóng ✕</button></div>
+  <div id="cartItems"></div><h3 id="cartTotal">Tổng: 0đ</h3>
+  <div class="notice">Giỏ hàng này chỉ lưu trên trình duyệt hiện tại. Chưa có thanh toán trực tuyến hoặc gửi đơn đến máy chủ.</div>
+  <button class="btn wide" onclick="copyOrder()">SAO CHÉP YÊU CẦU ĐẶT HÀNG</button>
+</div></div>
+
+<div class="overlay" id="adminModal"><div class="modal">
+  <div class="modal-top"><h2>⚙️ QUẢN TRỊ SẢN PHẨM</h2><button class="close" onclick="closeModal('adminModal')">Đóng ✕</button></div>
+  <div id="adminLogin">
+    <p class="muted">Nhập mã PIN demo để mở công cụ chỉnh sửa trên thiết bị này.</p>
+    <label class="field-label">Mã PIN demo (mặc định 1234)</label><input class="field" id="pin" type="password" inputmode="numeric" placeholder="Nhập PIN">
+    <button class="btn" onclick="loginAdmin()">ĐĂNG NHẬP</button>
+  </div>
+  <div id="adminTools" class="hidden">
+    <h3 id="formTitle">Thêm sản phẩm</h3>
+    <input type="hidden" id="editId">
+    <label class="field-label">Tên sản phẩm</label><input class="field" id="pName" placeholder="Ví dụ: Thiết kế avatar Roblox">
+    <label class="field-label">Danh mục</label><select class="field" id="pCategory"><option>Avatar</option><option>Thiết kế Map</option><option>Giao diện</option><option>Vật phẩm sáng tạo</option></select>
+    <label class="field-label">Giá (VNĐ)</label><input class="field" id="pPrice" type="number" min="0" placeholder="30000">
+    <label class="field-label">Link ảnh (không bắt buộc)</label><input class="field" id="pImage" placeholder="https://...">
+    <label class="field-label">Mô tả</label><textarea class="field" id="pDesc" rows="3" placeholder="Mô tả sản phẩm..."></textarea>
+    <button class="btn" onclick="saveProduct()">LƯU SẢN PHẨM</button> <button class="btn secondary" onclick="resetForm()">LÀM MỚI</button>
+    <h3>Danh sách sản phẩm</h3><div id="adminList"></div>
+    <button class="btn danger" onclick="logoutAdmin()">ĐĂNG XUẤT QUẢN TRỊ</button>
+  </div>
+  <div class="notice">Bản demo: PIN và dữ liệu nằm trong trình duyệt, không có bảo mật máy chủ. Đừng dùng bản này để nhận tiền hoặc lưu dữ liệu khách hàng thật.</div>
+</div></div>
+
+<script>
+const starter=[
+{id:1,name:"Thiết kế Avatar Roblox",category:"Avatar",price:30000,image:"",desc:"Lên ý tưởng và thiết kế avatar theo mô tả của khách."},
+{id:2,name:"Thiết kế Map Roblox",category:"Thiết kế Map",price:80000,image:"",desc:"Phác thảo bố cục bản đồ theo ý tưởng game."},
+{id:3,name:"Thiết kế giao diện UI",category:"Giao diện",price:50000,image:"",desc:"Thiết kế giao diện menu và nút bấm cho game."},
+{id:4,name:"Mô hình 3D sáng tạo",category:"Vật phẩm sáng tạo",price:40000,image:"",desc:"Mô hình 3D nguyên bản do shop tự sáng tạo."}
+];
+let products=read("rv_products",starter),cart=read("rv_cart",[]),activeCategory="Tất cả",admin=false;
+function read(k,f){try{let v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}}
+function persist(){localStorage.setItem("rv_products",JSON.stringify(products));localStorage.setItem("rv_cart",JSON.stringify(cart))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return Number(n||0).toLocaleString("vi-VN")+"đ"}
+function renderProducts(){
+ const q=document.getElementById("search").value.trim().toLowerCase(),cats=["Tất cả",...new Set(products.map(p=>p.category))];
+ if(!cats.includes(activeCategory))activeCategory="Tất cả";
+ document.getElementById("filters").innerHTML=cats.map(c=>`<button class="chip ${c===activeCategory?"active":""}" onclick="setCategory('${esc(c)}')">${esc(c)}</button>`).join("");
+ const list=products.filter(p=>(activeCategory==="Tất cả"||p.category===activeCategory)&&(p.name+" "+p.desc+" "+p.category).toLowerCase().includes(q));
+ document.getElementById("productCount").textContent=list.length+" sản phẩm";
+ document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="card"><div class="thumb">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:"✦"}</div><div class="card-body"><div class="category">${esc(p.category)}</div><h3>${esc(p.name)}</h3><div class="desc">${esc(p.desc)}</div><div class="price">${money(p.price)}</div><div class="card-actions"><button class="btn" onclick="addCart(${p.id})">THÊM GIỎ</button></div></div></article>`).join(""):'<div class="empty">Không tìm thấy sản phẩm phù hợp.</div>';
+}
+function setCategory(c){activeCategory=c;renderProducts()}
+function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let i=cart.find(x=>x.id===id);if(i)i.qty++;else cart.push({id,qty:1});persist();updateCount();alert("Đã thêm vào giỏ hàng!")}
+function updateCount(){document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function openCart(){renderCart();showModal("cartModal")}
+function renderCart(){
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(i=>{let p=products.find(x=>x.id===i.id);return p?`<div class="cart-line"><div><b>${esc(p.name)}</b><small>${money(p.price)} × ${i.qty}</small></div><div class="qty"><button onclick="qty(${p.id},-1)">−</button>${i.qty}<button onclick="qty(${p.id},1)">+</button><button class="close" onclick="removeCart(${p.id})">X</button></div></div>`:""}).join(""):'<div class="empty">Giỏ hàng đang trống.</div>';
+ let total=cart.reduce((s,i)=>{let p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0)},0);document.getElementById("cartTotal").textContent="Tổng: "+money(total)
+}
+function qty(id,n){let i=cart.find(x=>x.id===id);if(!i)return;i.qty+=n;if(i.qty<=0)cart=cart.filter(x=>x.id!==id);persist();renderCart();updateCount()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);persist();renderCart();updateCount()}
+function copyOrder(){if(!cart.length){alert("Giỏ hàng trống.");return}let rows=cart.map(i=>{let p=products.find(x=>x.id===i.id);return p?`${p.name} x ${i.qty} = ${money(p.price*i.qty)}`:""}).filter(Boolean);let total=cart.reduce((s,i)=>{let p=products.find(x=>x.id===i.id);return s+(p?p.price*i.qty:0)},0);let text="YÊU CẦU ĐẶT HÀNG ROBLOX VIP STORE\n"+rows.join("\n")+"\nTổng: "+money(total);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert("Đã sao chép nội dung đơn hàng."),()=>alert(text))}else alert(text)}
+function showModal(id){document.getElementById(id).style.display="block"}function closeModal(id){document.getElementById(id).style.display="none"}
+function openAdmin(){showModal("adminModal")}
+function loginAdmin(){if(document.getElementById("pin").value==="1234"){admin=true;document.getElementById("adminLogin").classList.add("hidden");document.getElementById("adminTools").classList.remove("hidden");renderAdmin()}else alert("PIN chưa đúng. Bản demo dùng PIN 1234.")}
+function logoutAdmin(){admin=false;document.getElementById("adminLogin").classList.remove("hidden");document.getElementById("adminTools").classList.add("hidden");document.getElementById("pin").value=""}
+function saveProduct(){
+ if(!admin)return;let name=document.getElementById("pName").value.trim(),category=document.getElementById("pCategory").value,price=Number(document.getElementById("pPrice").value),image=document.getElementById("pImage").value.trim(),desc=document.getElementById("pDesc").value.trim(),edit=document.getElementById("editId").value;
+ if(!name||!desc||document.getElementById("pPrice").value===""||!Number.isFinite(price)||price<0){alert("Hãy nhập tên, mô tả và giá hợp lệ.");return}
+ if(image&&!/^https?:\/\//i.test(image)){alert("Link ảnh cần bắt đầu bằng https:// hoặc http://");return}
+ if(edit){let p=products.find(x=>x.id===Number(edit));if(p)Object.assign(p,{name,category,price,image,desc})}else products.push({id:Date.now(),name,category,price,image,desc});
+ persist();resetForm();renderProducts();renderAdmin();alert("Đã lưu sản phẩm.")
+}
+function resetForm(){["editId","pName","pPrice","pImage","pDesc"].forEach(id=>document.getElementById(id).value="");document.getElementById("formTitle").textContent="Thêm sản phẩm"}
+function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;document.getElementById("editId").value=p.id;document.getElementById("pName").value=p.name;document.getElementById("pCategory").value=p.category;document.getElementById("pPrice").value=p.price;document.getElementById("pImage").value=p.image;document.getElementById("pDesc").value=p.desc;document.getElementById("formTitle").textContent="Sửa sản phẩm"}
+function deleteProduct(id){if(!confirm("Xóa sản phẩm này?"))return;products=products.filter(p=>p.id!==id);cart=cart.filter(i=>i.id!==id);persist();renderProducts();renderAdmin();updateCount()}
+function renderAdmin(){if(!admin)return;document.getElementById("adminList").innerHTML=products.map(p=>`<div class="admin-line"><div><b>${esc(p.name)}</b><div class="muted">${money(p.price)}</div></div><div><button class="btn secondary" onclick="editProduct(${p.id})">Sửa</button><button class="btn danger" onclick="deleteProduct(${p.id})">Xóa</button></div></div>`).join("")||"Chưa có sản phẩm."}
+renderProducts();updateCount();
+</script>
+</body>
+</html>
